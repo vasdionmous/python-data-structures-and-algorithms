@@ -141,9 +141,66 @@ class BinarySearchTree:
     def delete_node(self, value):
         self.root = self.__delete_node(self.root, value)
 
+    def BFS(self):
+        current_node = self.root
+        # from an asymptotic's perspective, a list is not ideal
+        queue = []
+        out = []
+        # initiating the queue
+        queue.append(current_node)
+        # run until the queue is empty
+        while len(queue) > 0:
+            current_node = queue.pop(0)
+            out.append(current_node.value)
+            # check left
+            if current_node.left is not None:
+                queue.append(current_node.left)
+            # check right
+            if current_node.right is not None:
+                queue.append(current_node.right)
+        return out
 
-# #search test
-# # create the BST
+    def DFS_pre_order(self):
+        out = []
+
+        def traverse(current_node):
+            out.append(current_node.value)
+            if current_node.left is not None:
+                traverse(current_node.left)
+            if current_node.right is not None:
+                traverse(current_node.right)
+
+        traverse(self.root)
+        return out
+
+    def DFS_post_order(self):
+        out = []
+
+        def traverse(current_node):
+            if current_node.left is not None:
+                traverse(current_node.left)
+            if current_node.right is not None:
+                traverse(current_node.right)
+            out.append(current_node.value)
+
+        traverse(self.root)
+        return out
+
+    def DFS_in_order(self):
+        out = []
+
+        def traverse(current_node):
+            if current_node.left is not None:
+                traverse(current_node.left)
+            out.append(current_node.value)
+            if current_node.right is not None:
+                traverse(current_node.right)
+        
+        traverse(self.root)
+        return out
+
+#search test
+# create the BST
 # bst = BinarySearchTree()
 # bst.insert(47)
 # bst.insert(21)
@@ -153,6 +210,7 @@ class BinarySearchTree:
 # bst.insert(52)
 # bst.insert(82)
 
+# print(bst.BFS())
 # # test containment with 27
 # print('bst contains 27:')
 # print(bst.r_contains(27))
@@ -171,17 +229,29 @@ class BinarySearchTree:
 
 # delete test
 # create the bst 
+# bst = BinarySearchTree()
+# bst.insert(2)
+# bst.insert(1)
+# bst.insert(3)
+
+# print('root:', bst.root.value)
+# print('root -> left:', bst.root.left.value)
+# print('root -> right:', bst.root.right.value)
+
+# bst.delete_node(2)
+# print('\nroot:', bst.root.value)
+# print('root -> left:', bst.root.left.value)
+# print('root -> right:', bst.root.right)
+
+
 bst = BinarySearchTree()
-bst.insert(2)
-bst.insert(1)
+bst.insert(5)
 bst.insert(3)
-
-print('root:', bst.root.value)
-print('root -> left:', bst.root.left.value)
-print('root -> right:', bst.root.right.value)
-
-bst.delete_node(2)
-print('\nroot:', bst.root.value)
-print('root -> left:', bst.root.left.value)
-print('root -> right:', bst.root.right)
+bst.insert(7)
+bst.insert(2)
+bst.insert(4)
+bst.insert(6)
+bst.insert(8)
+print(bst.BFS())
+print(bst.DFS_in_order())
 
