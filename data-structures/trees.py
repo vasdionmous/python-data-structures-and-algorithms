@@ -61,3 +61,127 @@ class BinarySearchTree:
             else:
                 return True
         return False
+
+    def __r_contains(self, current_node, value):
+        # base case
+        if current_node is None:
+            return False 
+        if value == current_node.value:
+            return True 
+        
+        # recursive case
+        # traversing left
+        if value < current_node.value:
+            return self.__r_contains(current_node.left, value)
+        # traversing right
+        elif value > current_node.value:
+            return self.__r_contains(current_node.right, value)
+
+    def r_contains(self, value):
+        return self.__r_contains(self.root, value)
+
+    def __r_insert(self, current_node, value):
+        # base case 
+        if current_node is None:
+            return Node(value)
+        # recursive case
+        # traverses left
+        if value < current_node.value:
+            current_node.left = self.__r_insert(current_node.left, value)
+        # traverses right
+        elif value > current_node.value:
+            current_node.right = self.__r_insert(current_node.right, value)
+        return current_node
+        
+    def r_insert(self,value):
+        # case when bst is empty
+        if self.root is None:
+            self.root = Node(value)
+        self.__r_insert(self.root, value)
+
+    # traverses the tree at a given node (not necessarily the root node) to find the minimum value
+    def min_value(self, current_node):
+        while current_node.left is not None:
+            current_node = current_node.left
+        return current_node.value
+
+    def __delete_node(self, current_node, value):
+        # base case
+        if current_node is None:
+            return None 
+
+        # recursive case
+        # traverses left
+        if value < current_node.value:
+            current_node.left = self.__delete_node(current_node.left, value)
+        # traverses right
+        elif value > current_node.value:
+            current_node.right = self.__delete_node(current_node.right, value)
+        # finds the value
+        else:
+            # case 1: deleting a leaf node
+            if current_node.left is None and current_node.right is None:
+                return None
+            # case 2: deleting a node with only a right child
+            elif current_node.left is None:
+                current_node = current_node.right
+            # case 3: deleting a node with only a left child
+            elif current_node.right is None:
+                current_node = current_node.left
+            # case 4: deleting a node with both children
+            else:
+                # find minimum value starting from the right child
+                subtree_min = self.min_value(current_node.right)
+                # copying that value to the current node 
+                current_node.value = subtree_min
+                # delete the node with minimum value
+                current_node.right = self.__delete_node(current_node.right, subtree_min)
+        return current_node
+
+    def delete_node(self, value):
+        self.root = self.__delete_node(self.root, value)
+
+
+# #search test
+# # create the BST
+# bst = BinarySearchTree()
+# bst.insert(47)
+# bst.insert(21)
+# bst.insert(76)
+# bst.insert(18)
+# bst.insert(27)
+# bst.insert(52)
+# bst.insert(82)
+
+# # test containment with 27
+# print('bst contains 27:')
+# print(bst.r_contains(27))
+
+# # insert test
+# # create the bst 
+# bst = BinarySearchTree()
+# bst.insert(2)
+# bst.insert(1)
+# bst.insert(3)
+
+# print('root:', bst.root.value)
+# print('root -> left:', bst.root.left.value)
+# print('root -> right:', bst.root.right.value)
+
+
+# delete test
+# create the bst 
+bst = BinarySearchTree()
+bst.insert(2)
+bst.insert(1)
+bst.insert(3)
+
+print('root:', bst.root.value)
+print('root -> left:', bst.root.left.value)
+print('root -> right:', bst.root.right.value)
+
+bst.delete_node(2)
+print('\nroot:', bst.root.value)
+print('root -> left:', bst.root.left.value)
+print('root -> right:', bst.root.right)
+
