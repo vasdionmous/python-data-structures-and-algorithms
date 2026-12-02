@@ -1,16 +1,14 @@
-# only works for positive integers
+# Only works for positive integers.
 def subarray_sum_positive(nums, target):
-    for i in range(len(nums)):
-        my_list = []
-        for j in range(len(nums)):
-            if nums[i+j] + sum(my_list) < target:
-                my_list.append(nums[i+j])
-                # print(my_list)
-            elif nums[i+j] + sum(my_list) == target:
-                my_list.append(nums[i+j])
-                return [i, i+j]
-            else:
+    for start in range(len(nums)):
+        current_sum = 0
+        for end in range(start, len(nums)):
+            current_sum += nums[end]
+            if current_sum == target:
+                return [start, end]
+            if current_sum > target:
                 break
+    return []
 
 def subarray_sum(nums, target):
     # Running total -> the index where it was reached.

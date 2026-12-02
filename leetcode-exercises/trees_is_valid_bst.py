@@ -31,6 +31,8 @@ class BinarySearchTree:
 
     def dfs_in_order(self):
         results = []
+        if self.root is None:
+            return results
 
         def traverse(current_node):
             if current_node.left is not None:

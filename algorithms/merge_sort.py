@@ -17,8 +17,8 @@ def merge(list1, list2):
         out.append(list1[i])
         i += 1
     while j < len(list2):
-        out.append(list2[i])
-        i += 1
+        out.append(list2[j])
+        j += 1
 
     return out 
 
